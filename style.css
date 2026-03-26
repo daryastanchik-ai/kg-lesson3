@@ -1,0 +1,333 @@
+:root {
+    --space-dark: #0B0E14;
+    --text-white: #FFFFFF;
+    --text-gray: #A0AEC0;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--space-dark);
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; overflow: hidden;
+}
+
+/* Космический фон с затемнением */
+.stars {
+    position: absolute; width: 100%; height: 100%;
+    background: url('img/background.png') center/cover no-repeat;
+    background-color: #000; 
+    z-index: 0;
+}
+.bg-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+}
+
+.game-container {
+    width: 1050px; height: 760px;
+    background: rgba(26, 35, 58, 0.85); backdrop-filter: blur(10px);
+    border: 2px solid rgba(49, 130, 206, 0.4); border-radius: 30px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column; overflow: hidden;
+}
+
+.slide {
+    flex-grow: 1; padding: 30px 40px;
+    display: none !important; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+}
+.slide.active { display: flex !important; animation: fadeIn 0.4s ease; }
+
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-white { color: var(--text-white); margin-top: 0;}
+.text-gray { color: var(--text-gray); }
+.mt-10 { margin-top: 10px; } .mt-20 { margin-top: 20px; } .mt-30 { margin-top: 30px; }
+.mb-10 { margin-bottom: 10px; } .mb-20 { margin-bottom: 20px; }
+.w-100 { width: 100%; box-sizing: border-box;}
+.hidden { display: none !important; }
+
+/* Персонаж */
+.character-img { height: 180px; filter: drop-shadow(0 4px 15px rgba(0,0,0,0.5)); animation: float 3s ease-in-out infinite; }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+
+.title-space {
+    font-size: 3.8rem; font-weight: 900; color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5); margin: 0 0 15px 0;
+}
+
+.badge {
+    padding: 8px 25px; border-radius: 20px;
+    font-size: 1.2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 15px; color: #fff;
+}
+.soft-blue { background: rgba(49, 130, 206, 0.2); border: 1px solid #3182ce; }
+.soft-orange { background: rgba(221, 107, 32, 0.2); border: 1px solid #dd6b20; }
+.soft-green { background: rgba(56, 161, 105, 0.2); border: 1px solid #38a169; }
+.soft-pink { background: rgba(213, 63, 140, 0.2); border: 1px solid #d53f8c; }
+
+/* Кнопки */
+.btn-space {
+    background: linear-gradient(90deg, #553C9A, #3182CE);
+    border: none; border-radius: 15px; padding: 15px 40px;
+    color: white; font-size: 1.4rem; font-weight: 900; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+.btn-space:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(49, 130, 206, 0.6); }
+
+/* Замок Капитана */
+.captain-lock {
+    background: rgba(0,0,0,0.5); border: 2px solid #553C9A;
+    padding: 40px 60px; border-radius: 25px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+.pin-input {
+    background: #0B0E14; border: 3px solid #3182ce;
+    color: white; font-size: 3rem; text-align: center;
+    width: 120px; padding: 10px; border-radius: 15px; outline: none; margin: 15px 0; font-family: 'Nunito', sans-serif;
+}
+.pin-input:focus { box-shadow: 0 0 15px #3182ce; }
+.error-msg { color: #f87171; font-weight: bold; font-size: 1.2rem; margin-top: 10px; animation: shake 0.4s; }
+
+/* Карточки и Инфобоксы */
+.grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%;}
+.icon-card { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); text-align: center;}
+.eq-card { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
+.card-icon { font-size: 3rem; margin-bottom: 10px; }
+.icon-card h3 { color: white; margin: 0 0 10px 0; font-size: 1.3rem;}
+.icon-card p { color: var(--text-gray); margin: 0; font-size: 1.1rem; line-height: 1.4;}
+
+.info-box { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; border-left: 5px solid #3182ce; }
+.custom-list { padding-left: 20px; font-size: 1.2rem; line-height: 1.6; color: var(--text-white); margin: 0;}
+.custom-list li { margin-bottom: 10px; }
+
+/* Вопросы (Слайд 3, 15) */
+.quiz-box { background: rgba(0,0,0,0.4); padding: 25px; border-radius: 20px; border: 2px solid #dd6b20;}
+.quiz-btn { background: #1A233A; color: white; border: 2px solid #3182ce; padding: 10px 20px; font-size: 1.1rem; font-weight: bold; border-radius: 12px; cursor: pointer; transition: 0.2s;}
+.quiz-btn:hover { background: #3182ce; }
+
+/* ДИНАМИЧЕСКАЯ ИГРА МЫШКОЙ */
+.game-area { width: 100%; height: 350px; background: rgba(0,0,0,0.5); border: 2px solid #3182ce; border-radius: 20px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center;}
+.piano-track { width: 400px; height: 100%; position: relative; border-left: 2px dashed rgba(255,255,255,0.1); border-right: 2px dashed rgba(255,255,255,0.1);}
+.piano-tile {
+    width: 45%; height: 80px; position: absolute; border-radius: 15px;
+    display: flex; justify-content: center; align-items: center;
+    color: #000; font-size: 1.2rem; font-weight: 900; cursor: pointer; user-select: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.piano-tile.green { background: #4ade80; border: 2px solid #22c55e; left: 2.5%;}
+.piano-tile.red { background: #f87171; border: 2px solid #dc2626; color: white; right: 2.5%;}
+.score-board { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; color: #4ade80; font-weight: bold;}
+
+/* Теория Браузер */
+.browser-icons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;}
+.browser-icons .icon-card { width: 120px; display: flex; flex-direction: column; align-items: center; padding: 15px;}
+.browser-icons img { width: 50px; height: 50px; margin-bottom: 10px;}
+
+/* РЕАЛИСТИЧНЫЙ ВИД ВКЛАДОК (Слайд 8) */
+.hint-arrow { text-align: center; line-height: 1.3; }
+
+/* ВИЗУАЛЬНАЯ СХЕМА ПОИСКА (Слайд 11) */
+.search-visual-demo {
+    width: 85%; background: #FFFFFF; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; overflow: hidden; position: relative; border: 2px solid #3182ce;
+}
+.sv-top-bar { background: #DFE1E5; display: flex; align-items: flex-end; padding: 10px 15px 0 15px; position: relative; justify-content: flex-start;}
+.sv-tab { background: #FFFFFF; color: #202124; padding: 6px 15px; border-radius: 8px 8px 0 0; font-size: 0.9rem; font-weight: 600; display: flex; gap: 10px;}
+.sv-address-bar { background: #FFFFFF; padding: 10px 15px; border-bottom: 1px solid #DADCE0; position: relative; display: flex;}
+.sv-url { background: #F1F3F4; border-radius: 20px; padding: 6px 20px; color: #5f6368; border: 2px solid #3182ce; font-family: monospace; width: 100%;}
+.sv-content { padding: 40px 20px; display: flex; flex-direction: column; align-items: center; background: #fff;}
+.sv-logo { font-size: 3rem; font-weight: bold; margin-bottom: 15px; letter-spacing: -2px; }
+.sv-center-bar { width: 350px; border: 2px solid #3182ce; border-radius: 24px; padding: 10px 20px; color: #5f6368; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+/* Указатели */
+.sv-pointer { position: absolute; background: #FF00A0; color: #fff; padding: 8px 15px; border-radius: 12px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 20; animation: floatPointer 2s infinite ease-in-out;}
+.top-pointer { top: 40px; right: 40px; }
+.center-pointer { position: relative; margin-left: 15px; }
+@keyframes floatPointer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* === CSS КЛАВИАТУРА (Слайд 12) === */
+.css-keyboard {
+    display: flex; flex-direction: column; gap: 6px; background: #cbd5e1; padding: 15px; 
+    border-radius: 10px; border: 2px solid #94a3b8; margin: 0 auto; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+.kb-row { display: flex; gap: 6px; justify-content: center; }
+.kb-key {
+    background: #f8fafc; border: 1px solid #94a3b8; border-radius: 5px; width: 45px; height: 45px;
+    box-shadow: 0 4px 0 #94a3b8; display: flex; align-items: center; justify-content: center;
+    color: #334155; font-size: 1.1rem; font-weight: bold; font-family: monospace;
+}
+.kb-key.enter-key {
+    background: #3182ce; color: white; border-color: #2b6cb0; box-shadow: 0 4px 0 #2b6cb0;
+    width: 100px; animation: pulseEnter 1.5s infinite;
+}
+@keyframes pulseEnter { 0% { box-shadow: 0 0 0 0 rgba(49, 130, 206, 0.7), 0 4px 0 #2b6cb0; } 70% { box-shadow: 0 0 0 15px rgba(49, 130, 206, 0), 0 4px 0 #2b6cb0; } 100% { box-shadow: 0 0 0 0 rgba(49, 130, 206, 0), 0 4px 0 #2b6cb0; } }
+
+/* === СИМУЛЯТОР РАБОЧЕГО СТОЛА WINDOWS === */
+.win-desktop-sim { 
+    width: 100%; height: 350px; background: url('https://upload.wikimedia.org/wikipedia/commons/e/ea/Windows_10_Default_Wallpaper.jpg') center/cover; 
+    border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6); position: relative;
+}
+.win-desktop-area { 
+    flex-grow: 1; padding: 20px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 15px;
+    height: 305px; box-sizing: border-box;
+}
+.win-icon { width: 80px; text-align: center; cursor: pointer; padding: 5px; border-radius: 5px; transition: 0.2s;}
+.win-icon:hover { background: rgba(255,255,255,0.2); }
+.win-icon img { width: 40px; height: 40px; margin-bottom: 5px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));}
+.fake-sys-icon { font-size: 2.5rem; display: block; margin-bottom: 5px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));}
+.win-icon span { color: white; font-size: 0.85rem; text-shadow: 0 1px 3px black; display: block;}
+
+/* ПАНЕЛЬ ЗАДАЧ */
+.win-taskbar { 
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 45px; 
+    background: rgba(20,20,20,0.95); backdrop-filter: blur(10px); 
+    display: flex; align-items: center; padding: 0 10px; border-top: 1px solid rgba(255,255,255,0.2); box-sizing: border-box; z-index: 10;
+}
+.taskbar-start { color: #00a4ef; font-size: 1.5rem; padding: 0 15px; cursor: pointer;}
+.taskbar-apps { display: flex; gap: 10px; flex-grow: 1; margin-left: 15px;}
+.t-app { width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; border-radius: 5px; cursor: pointer; transition: 0.2s;}
+.t-app:hover { background: rgba(255,255,255,0.1); }
+.t-app.folder { font-size: 1.5rem; }
+.t-app img { width: 24px; height: 24px; }
+.taskbar-time { color: white; font-size: 0.9rem; padding: 0 15px;}
+
+/* ВСПЛЫВАЮЩИЙ БРАУЗЕР ВНУТРИ СИМУЛЯТОРА */
+#desktop-popup-browser {
+    position: absolute; top: 15px; left: 50%; transform: translateX(-50%); 
+    width: 85%; height: 260px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* === СИМУЛЯТОР БРАУЗЕРА И ВКЛАДОК === */
+.task-hud { background: rgba(213, 63, 140, 0.2); border: 1px solid #d53f8c; color: white; padding: 15px 25px; border-radius: 15px; font-size: 1.2rem; margin-bottom: 10px; width: 100%; text-align: left; box-sizing: border-box; transition: 0.3s;}
+
+.real-browser-window {
+    width: 100%; height: 400px; background: #FFFFFF; border-radius: 12px;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6); position: relative;
+}
+.browser-top-bar { background: #DFE1E5; display: flex; align-items: flex-end; position: relative; justify-content: flex-start; padding-top: 10px;}
+
+/* Кнопки Windows (Справа вверху) */
+.win-controls { position: absolute; right: 0; top: 0; display: flex; height: 100%; align-items: flex-start; z-index: 10;}
+.win-controls span { padding: 5px 15px; font-size: 1rem; color: #5F6368; cursor: pointer; line-height: 1; display:flex; align-items:center; height: 25px; font-family: sans-serif;}
+.win-controls span:hover { background: #E8EAED; }
+.win-controls span:last-child:hover { background: #E81123; color: white; }
+
+.real-tabs-area { display: flex; align-items: flex-end; padding-left: 15px; gap: 5px; width: 100%; height: 35px;}
+.real-tab {
+    background: #F1F3F4; color: #5F6368; padding: 8px 15px; border-radius: 10px 10px 0 0;
+    font-size: 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; user-select: none; transition: 0.2s; width: 180px; gap: 15px;
+}
+.real-tab.active { background: #FFFFFF; color: #202124; box-shadow: 0 -2px 5px rgba(0,0,0,0.05); }
+.tab-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.tab-close { font-size: 1.2rem; line-height: 1; padding: 2px 6px; border-radius: 50%; transition: 0.2s; flex-shrink: 0;}
+.tab-close:hover { background: #E8EAED; color: #D93025; }
+.bad-tab { border-bottom: 3px solid #D93025; }
+
+.real-add-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent;
+    font-size: 1.5rem; font-weight: bold; color: #5F6368; cursor: pointer; margin-bottom: 3px; margin-left: 5px; flex-shrink: 0;
+}
+.real-add-btn:hover { background: #D2D4D8; }
+.real-add-btn.pulse { animation: pulse 1.5s infinite; background: #4ade80; color: black;}
+
+.real-address-bar {
+    background: #FFFFFF; height: 45px; display: flex; align-items: center; padding: 0 15px; gap: 15px;
+    border-bottom: 1px solid #DADCE0;
+}
+.nav-btns { color: #5F6368; font-size: 1.1rem; display: flex; gap: 12px; user-select: none; cursor: default;}
+.url-box { background: #F1F3F4; border-radius: 20px; padding: 6px 20px; flex-grow: 1; color: #202124; font-size: 1rem; font-family: monospace; }
+
+.real-content { flex-grow: 1; background: #FFFFFF; position: relative; overflow: hidden; width: 100%;}
+
+/* Поисковик стили (Google) */
+.search-bar-big {
+    display: flex; align-items: center; background: #fff; border: 1px solid #dfe1e5; box-shadow: 0 1px 6px rgba(32,33,36,.28);
+    border-radius: 24px; padding: 12px 20px; width: 60%; font-size: 1.2rem; margin: 0 auto;
+}
+.search-bar-big input { border: none; outline: none; flex-grow: 1; font-size: 1.2rem; margin-left: 10px; }
+.search-header-mini { display: flex; align-items: center; padding: 15px 25px 0 25px;}
+.search-bar-mini { background: #fff; border: 1px solid #dfe1e5; border-radius: 24px; padding: 8px 20px; width: 50%; box-shadow: 0 1px 6px rgba(32,33,36,.28); color: #333; font-weight: bold;}
+.search-tabs-mini { display: flex; gap: 20px; padding: 10px 25px; border-bottom: 1px solid #ebebeb;}
+.s-tab { color: #5f6368; font-size: 1rem; cursor: pointer; padding-bottom: 10px; border-bottom: 3px solid transparent; font-weight: bold;}
+.s-tab.active { color: #1a73e8; border-bottom-color: #1a73e8;}
+.highlight-pulse { animation: pulseText 1.5s infinite; color: #d53f8c; }
+
+.search-results-list { padding: 20px 25px; display: flex; flex-direction: column; gap: 20px; text-align: left; overflow-y: auto; height: 200px;}
+.res-item { display: flex; flex-direction: column; gap: 3px;}
+.res-link { color: #202124; font-size: 0.9rem;}
+.res-title { color: #1a0dab; font-size: 1.2rem; font-weight: bold; cursor: pointer;}
+.res-title:hover { text-decoration: underline;}
+.res-desc { color: #4d5156; font-size: 0.95rem; line-height: 1.4;}
+
+/* Картинки сетка */
+.image-grid { padding: 15px 25px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;}
+.img-box { height: 90px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; cursor: pointer; transition: 0.2s;}
+.target-image { background: linear-gradient(45deg, #2c3e50, #4ca1af); box-shadow: 0 0 15px rgba(76, 161, 175, 0.6); border: 2px solid #4ca1af;}
+
+/* Контекстное меню (Правый клик) */
+#fake-context-menu {
+    position: absolute; background: white; border: 1px solid #CCC;
+    border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    padding: 5px 0; min-width: 250px; z-index: 50; text-align: left;
+}
+.menu-item { padding: 10px 20px; font-size: 1rem; color: #333; cursor: pointer; font-weight: 600;}
+.menu-item:hover { background: #F1F3F4; }
+.menu-item.highlight:hover { background: #E8F0FE; color: #1A73E8;}
+
+/* Рефлексия */
+.mood-cards { display: flex; gap: 20px; justify-content: center;}
+.mood-card { background: rgba(255,255,255,0.05); padding: 20px 40px; border-radius: 20px; border: 2px solid transparent; cursor: pointer; transition: 0.3s; text-align: center; }
+.mood-card:hover { border-color: #d53f8c; background: rgba(213, 63, 140, 0.1); transform: translateY(-10px);}
+.mood-emoji { font-size: 4rem; margin-bottom: 10px; }
+.mood-card h3 { color: white; margin: 0; font-size: 1.5rem;}
+
+/* Счетчик слайдов и СКРЫТНЫЕ стрелки навигации */
+.controls {
+    position: absolute; bottom: 20px; right: 30px;
+    background: rgba(0,0,0,0.6); padding: 5px 15px; border-radius: 20px;
+    color: white; font-weight: bold; font-size: 1.2rem; border: 1px solid rgba(255,255,255,0.2);
+}
+.secret-nav {
+    position: absolute; bottom: 5px; color: white; opacity: 0.05;
+    background: transparent; border: none; font-size: 14px; cursor: pointer; z-index: 100;
+    padding: 10px;
+}
+.secret-nav.left { left: 5px; }
+.secret-nav.right { right: 5px; }
+.secret-nav:hover { opacity: 0.5; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
+
+
+/* === ДОПОЛНЕНИЯ ДЛЯ УРОКА 4 (Папки и Файлы) === */
+
+/* Контекстные меню для симулятора (Правый клик) */
+.context-menu {
+    position: absolute; background: white; border: 1px solid #CCC;
+    border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    padding: 5px 0; min-width: 200px; z-index: 150; text-align: left;
+}
+.context-menu .menu-item { padding: 8px 15px; font-size: 0.9rem; color: #333; cursor: pointer; }
+.context-menu .menu-item:hover { background: #1A73E8; color: white; }
+.context-menu .menu-item.highlight { font-weight: bold; }
+
+/* Drag-and-Drop визуальные эффекты (Перетаскивание) */
+.dropzone.dragover { background: rgba(255,255,255,0.4); border-radius: 10px; border: 2px dashed #fff; }
+.win-icon.dragging { opacity: 0.5; }
+
+/* Панель Mac (Dock) для симулятора */
+.mac-dock-sim {
+    display: none; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.3); backdrop-filter: blur(10px);
+    border-radius: 15px; padding: 5px 15px; align-items: center; gap: 15px;
+    border: 1px solid rgba(255,255,255,0.4); z-index: 10;
+}
+
+/* Логика переключения между Windows и macOS (Скрываем/показываем нужные панели) */
+.macos-mode .win-taskbar { display: none !important; }
+.macos-mode .mac-dock-sim { display: flex !important; }

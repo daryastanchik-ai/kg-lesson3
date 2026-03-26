@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 4: Папки и Файлы</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .win-desktop-sim {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('img/background.png') center/cover;
+        }
+        .context-menu { position: absolute; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); padding: 5px 0; min-width: 220px; z-index: 150; text-align: left; font-family: sans-serif; font-size: 0.9rem; }
+        .context-menu .menu-item { padding: 5px 20px; color: #333; cursor: default; display: flex; justify-content: space-between; }
+        .context-menu .menu-item:hover { background: #0078D7; color: white; }
+        .context-menu .disabled { color: #999; }
+        .context-menu .disabled:hover { background: transparent; color: #999; }
+        .context-separator { height: 1px; background: #ddd; margin: 4px 0; }
+        
+        .win-icon { position: relative; }
+        .win-icon img, .win-icon span, .win-icon input, .win-icon .sys-emoji { pointer-events: none; }
+        .win-icon input { pointer-events: auto; }
+        
+        .dropzone.dragover { background: rgba(255,255,255,0.3); border-radius: 10px; border: 2px dashed #fff; box-shadow: 0 0 15px white;}
+        .win-icon.dragging { opacity: 0.5; }
+        
+        .mac-dock-sim { display: none; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.4); backdrop-filter: blur(10px); border-radius: 15px; padding: 5px 15px; align-items: center; gap: 15px; border: 1px solid rgba(255,255,255,0.4); z-index: 10;}
+        .macos-mode .win-taskbar { display: none !important; }
+        .macos-mode .mac-dock-sim { display: flex !important; }
+        
+        .inline-input { border: 1px solid #0078D7; background: white; color: black; font-size: 0.85rem; padding: 2px; width: 80px; text-align: center; outline: none; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .inline-input::selection { background: #0078D7; color: white; }
+        
+        .mega-sim-container { height: 500px !important; margin-top: 5px !important; }
+        .hud-compact { padding: 10px 20px !important; font-size: 1.1rem !important; margin-bottom: 5px !important; }
+
+        .sidebar-item { padding: 6px 10px; border-radius: 4px; cursor: default; display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+        .sidebar-item.active { background: #cce8ff; border: 1px solid #99d1ff; }
+        .macos-mode .sidebar-item.active { background: #007aff; color: white; border: none; }
+        .mac-window-controls span { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 6px; cursor: pointer;}
+        .mac-window-controls .red { background: #ff5f56; }
+        .mac-window-controls .yellow { background: #ffbd2e; }
+        .mac-window-controls .green { background: #27c93f; }
+        .macos-mode .win-controls { display: none !important; }
+        .macos-mode .mac-window-controls { display: flex !important; }
+
+        /* Стили для увеличения картинок */
+        .lightbox-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; border-radius: 30px; }
+        .lightbox-overlay.active { opacity: 1; pointer-events: auto; }
+        .lightbox-content { position: relative; max-width: 80%; max-height: 80%; }
+        .lightbox-img { max-width: 100%; max-height: 70vh; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+        .lightbox-close { position: absolute; top: -30px; right: -40px; color: white; font-size: 3rem; cursor: pointer; user-select: none; line-height: 1; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .lightbox-close:hover { color: #f87171; }
+        .zoomable-img { cursor: zoom-in; transition: transform 0.2s; }
+        .zoomable-img:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="bg-overlay"></div>
+
+<div class="game-container">
+    
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+            <img src="" id="lightbox-image" class="lightbox-img">
+        </div>
+    </div>
+
+    <div class="slide active flex-center" id="slide-1">
+        
+        <h1 class="title-space">Космический порядок 📁</h1>
+        <p class="subtitle text-white">Учимся создавать папки и сохранять файлы</p>
+        <div class="mt-20">
+            <img src="img/raccoon.png" alt="Енот" class="character-img">
+        </div>
+        <button class="btn-space mt-20" onclick="nextSlide()">Начать уборку!</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-2">
+        <div class="badge soft-blue">План миссии</div>
+        <h2 class="text-white">Что мы сегодня узнаем?</h2>
+        <div class="grid-cards mt-20">
+            <div class="icon-card eq-card">
+                <div class="card-icon">🧠</div>
+                <h3>Повторение</h3>
+                <p>Вспомним браузер, поиск и главные кнопки мыши.</p>
+            </div>
+            <div class="icon-card eq-card">
+                <div class="card-icon">📁</div>
+                <h3>Теория</h3>
+                <p>Разберем файлы, папки, Проводник и как стирать символы.</p>
+            </div>
+            <div class="icon-card eq-card">
+                <div class="card-icon">🛠️</div>
+                <h3>Симулятор</h3>
+                <p>Научимся создавать папки, переименовывать их и удалять мусор.</p>
+            </div>
+        </div>
+        <button class="btn-space mt-20" onclick="nextSlide()">Принято, летим!</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-3">
+        <div class="badge soft-orange">Вспоминаем!</div>
+        <h2 class="text-white">Проверка памяти 🧠</h2>
+        
+        <div class="quiz-box mt-20 w-100" id="quiz-1">
+            <h3 class="text-white">1. Какая кнопка на клавиатуре дает команду "ИЩИ!"?</h3>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 15px;">
+                <button class="quiz-btn" onclick="checkQuiz(this, 1, false)">Пробел (Space)</button>
+                <button class="quiz-btn" onclick="checkQuiz(this, 1, true)">Кнопка Enter</button>
+            </div>
+        </div>
+
+        <div class="quiz-box mt-20 w-100 hidden" id="quiz-2">
+            <h3 class="text-white">2. Какой кнопкой мыши мы открываем меню, чтобы СОХРАНИТЬ картинку?</h3>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 15px;">
+                <button class="quiz-btn" onclick="checkQuiz(this, 2, false)">Левая кнопка</button>
+                <button class="quiz-btn" onclick="checkQuiz(this, 2, true)">Правая кнопка</button>
+            </div>
+        </div>
+
+        <button class="btn-space mt-20 hidden" id="next-btn-3" onclick="nextSlide()">Отлично! Дальше</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-4">
+        <div class="captain-lock">
+            <div style="font-size: 5rem; margin-bottom: 10px;">🔒</div>
+            <h2 class="text-white">Остановка!</h2>
+            <p class="text-white" style="font-size: 1.3rem;">Внимание, ждем Капитана.</p>
+            <p class="text-gray">Введи секретную цифру:</p>
+            <input type="number" id="pin-1" class="pin-input" placeholder="?">
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 10px;">
+                <button class="btn-space" onclick="checkPin('pin-1', '1', 5)">Открыть шлюз</button>
+                <button class="btn-space" style="background: #4a5568; box-shadow: none;" onclick="prevSlide()">Отмена</button>
+            </div>
+            <p id="err-1" class="error-msg hidden">Неверный код!</p>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-5">
+        <div class="badge soft-green">Теория</div>
+        <h2 class="text-white">Файлы и Папки 📦</h2>
+        
+        <div class="info-box text-left mt-10 w-100">
+            <p class="text-white" style="font-size: 1.3rem; line-height: 1.5; margin-bottom: 10px;">Вся информация в компьютере хранится в виде файлов и папок.</p>
+            <p class="text-gray" style="font-size: 1.2rem; margin-bottom: 10px;"><b>ФАЙЛ (Предмет):</b> Это конкретный документ. Твой рисунок, песня, текстовый документ или скачанная игра — всё это файлы.</p>
+            <p class="text-gray" style="font-size: 1.2rem; margin-bottom: 0;"><b>ПАПКА (Коробка):</b> Контейнер. В папку "Музыка" мы складываем песни, а в папку "Фото" — картинки. Так мы наводим порядок.</p>
+        </div>
+        
+        <div class="browser-icons mt-20">
+            <div class="icon-card"><img src="img/planet.png" alt="Фото" style="height: 50px; margin-bottom: 10px;"><h3 style="margin:0;">Файл (Фото)</h3></div>
+            <div class="icon-card"><img src="img/icon-music.png" alt="Музыка" style="height: 50px; margin-bottom: 10px;"><h3 style="margin:0;">Файл (Музыка)</h3></div>
+            <div class="icon-card"><div class="sys-emoji" style="font-size: 3.5rem; margin-bottom: 10px;">📁</div><h3 style="margin:0;">Папка</h3></div>
+        </div>
+        <button class="btn-space mt-20" onclick="nextSlide()">Понятно!</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-6">
+        <div class="badge soft-green">Теория</div>
+        <h2 class="text-white">Главный Шкаф (Проводник) 🗄️</h2>
+        
+        <div class="info-box text-left mt-10 w-100">
+            <p class="text-white" style="font-size: 1.3rem; line-height: 1.5; margin-bottom: 10px;">А где хранятся сами папки? В главном "шкафу" компьютера!</p>
+            <p class="text-gray" style="font-size: 1.2rem; margin-bottom: 0;">На Windows он называется <b>Проводник</b>. На компьютерах Apple (macOS) он называется <b>Finder</b>. Именно через них мы просматриваем все файлы.</p>
+        </div>
+        
+        <div style="display: flex; gap: 40px; margin-top: 30px;">
+            <div class="icon-card" style="width: 200px;">
+                <img src="img/windows.png" alt="Windows" style="height: 60px;">
+                <h3 style="color: white; margin: 10px 0;">Windows</h3>
+                <p>Проводник (Папка)</p>
+            </div>
+            <div class="icon-card" style="width: 200px;">
+                <img src="img/mac.png" alt="Mac" style="height: 60px;">
+                <h3 style="color: white; margin: 10px 0;">macOS (Apple)</h3>
+                <p>Программа Finder</p>
+            </div>
+        </div>
+        <button class="btn-space mt-20" onclick="nextSlide()">Запомнил!</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-7">
+        <div class="badge soft-pink">Теория</div>
+        <h2 class="text-white">Как стирать буквы? ⌨️</h2>
+        
+        <div class="info-box text-left mt-10 w-100">
+            <p class="text-white" style="font-size: 1.3rem; line-height: 1.5; margin-bottom: 10px;">Когда мы пишем название, мы можем ошибиться. Есть специальная кнопка, чтобы стирать буквы!</p>
+            <p class="text-gray" style="font-size: 1.2rem; margin-bottom: 10px;"><b>На Windows — это Backspace:</b> Длинная кнопка со стрелочкой. Стирает символ <b>СЛЕВА</b> от курсора (как будто делаешь шаг назад).</p>
+            <p class="text-gray" style="font-size: 1.2rem; margin-bottom: 0;"><b>На Mac (Apple) — это Delete:</b> Работает точно так же! Стирает символ <b>СЛЕВА</b> от курсора.</p>
+        </div>
+        
+        <div style="display: flex; gap: 40px; margin-top: 30px;">
+            <div class="icon-card" style="width: 280px; position: relative;">
+                <span style="position: absolute; top: 10px; right: 10px; font-size: 1.5rem; opacity: 0.5;">🔍</span>
+                <img src="img/backspace.png" alt="Backspace" class="zoomable-img" style="height: 70px; margin-bottom: 10px;" onclick="openLightbox(this.src)">
+                <h3 style="color: white; margin: 10px 0;">Windows: Backspace</h3>
+            </div>
+            <div class="icon-card" style="width: 280px; position: relative;">
+                <span style="position: absolute; top: 10px; right: 10px; font-size: 1.5rem; opacity: 0.5;">🔍</span>
+                <img src="img/delete.png" alt="Delete" class="zoomable-img" style="height: 70px; margin-bottom: 10px;" onclick="openLightbox(this.src)">
+                <h3 style="color: white; margin: 10px 0;">Mac: Delete</h3>
+            </div>
+        </div>
+        <button class="btn-space mt-20" onclick="nextSlide()">Понял!</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-8">
+        <div class="badge soft-green">Теория</div>
+        <h2 class="text-white">Что такое Корзина? 🗑️</h2>
+        
+        <div class="info-box text-left mt-10 w-100">
+            <p class="text-white" style="font-size: 1.3rem; line-height: 1.5; margin-bottom: 10px;">Куда деваются файлы, которые мы удаляем? Сначала — в Корзину!</p>
+            <p class="text-gray" style="font-size: 1.2rem; margin-bottom: 10px;"><b>Корзина:</b> Это временное хранилище. Как домашнее ведро для бумаг. Файл там лежит, но ещё не пропал насовсем.</p>
+            <p class="text-gray" style="font-size: 1.2rem; margin-bottom: 0;">Если ты передумал, файл можно <b>Восстановить</b> (вернуть обратно). А если <b>Очистить корзину</b>, файл исчезнет с компьютера навсегда.</p>
+        </div>
+        
+        <div class="sys-emoji" style="font-size: 6rem; margin-top: 20px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));">🗑️</div>
+        <button class="btn-space mt-20" onclick="nextSlide()">Всё ясно!</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-9">
+        <div class="badge soft-pink">Настройка симулятора</div>
+        <h2 class="text-white">Какая у тебя система? 🔀</h2>
+        <p class="text-white" style="font-size: 1.3rem;">Посмотри на свой настоящий компьютер. Выбери свою систему, чтобы симулятор подстроился под тебя!</p>
+        
+        <div style="display: flex; gap: 30px; margin-top: 30px;">
+            <button class="btn-space" style="font-size: 1.6rem; padding: 20px 40px; display: flex; align-items: center; gap: 15px;" onclick="selectOS('windows')">
+                <img src="img/windows.png" style="height: 35px;"> Выбрать Windows
+            </button>
+            <button class="btn-space" style="font-size: 1.6rem; padding: 20px 40px; display: flex; align-items: center; gap: 15px; background: #333;" onclick="selectOS('macos')">
+                <img src="img/mac.png" style="height: 35px;"> Выбрать macOS
+            </button>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-10">
+        <div class="captain-lock">
+            <div style="font-size: 5rem; margin-bottom: 10px;">🔒</div>
+            <h2 class="text-white">Готовим симулятор</h2>
+            <p class="text-white" style="font-size: 1.3rem;">Ждем Капитана для старта практики.</p>
+            <p class="text-gray">Введи секретную цифру:</p>
+            <input type="number" id="pin-2" class="pin-input" placeholder="?">
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 10px;">
+                <button class="btn-space" onclick="checkPin('pin-2', '2', 11)">Запустить симуляцию</button>
+                <button class="btn-space" style="background: #4a5568; box-shadow: none;" onclick="prevSlide()">Отмена</button>
+            </div>
+            <p id="err-2" class="error-msg hidden">Неверный код!</p>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-11" style="padding: 10px 40px; background: #1a233a;">
+        
+        <div class="task-hud w-100 hud-compact" id="sim-hud">
+            <b>Шаг 1:</b> Кликни <b>ПРАВОЙ</b> кнопкой мыши по пустому месту, выбери в меню <b>Создать -> Папку</b>. Назови её <b>Фото</b>.
+        </div>
+
+        <div class="win-desktop-sim w-100 windows-mode mega-sim-container" id="os-desktop">
+            
+            <div class="win-desktop-area" id="desktop-grid" oncontextmenu="showDesktopMenu(event)" onclick="hideContextMenus()">
+                <div class="win-icon dropzone trash-zone" id="desktop-trash">
+                    <div class="sys-emoji" style="font-size: 2.5rem; margin-bottom:5px;">🗑️</div>
+                    <span style="color:white; text-shadow: 1px 1px 3px black;">Корзина</span>
+                </div>
+                
+                <div class="win-icon draggable hidden" id="file-img-1" draggable="true" ondragstart="drag(event)"><img src="img/planet.png" style="height: 40px; margin-bottom:5px;"><span style="color:white; text-shadow: 1px 1px 3px black;">Планета.jpg</span></div>
+                <div class="win-icon draggable hidden" id="file-img-2" draggable="true" ondragstart="drag(event)"><img src="img/rocket.png" style="height: 40px; margin-bottom:5px;"><span style="color:white; text-shadow: 1px 1px 3px black;">Ракета.jpg</span></div>
+                <div class="win-icon draggable hidden" id="file-music-1" draggable="true" ondragstart="drag(event)"><img src="img/icon-music.png" style="height: 40px; margin-bottom:5px;"><span style="color:white; text-shadow: 1px 1px 3px black;">Звук.mp3</span></div>
+                <div class="win-icon draggable hidden" id="file-music-2" draggable="true" ondragstart="drag(event)"><img src="img/icon-music.png" style="height: 40px; margin-bottom:5px;"><span style="color:white; text-shadow: 1px 1px 3px black;">Космос.mp3</span></div>
+                <div class="win-icon draggable hidden" id="file-junk-1" draggable="true" ondragstart="drag(event)" oncontextmenu="showTrashFileMenu(event)"><img src="img/junk-1.png" style="height: 40px; margin-bottom:5px;"><span style="color:white; text-shadow: 1px 1px 3px black;">Мусор</span></div>
+            </div>
+
+            <div id="desktop-menu" class="context-menu hidden">
+                <div class="menu-item disabled">Вид <span>▶</span></div>
+                <div class="menu-item disabled">Сортировка <span>▶</span></div>
+                <div class="menu-item disabled">Обновить</div>
+                <div class="context-separator"></div>
+                <div class="menu-item highlight" onmouseenter="showSubmenu(event)">Создать <span style="color: #666;">▶</span></div>
+                <div class="context-separator"></div>
+                <div class="menu-item disabled">Параметры экрана</div>
+            </div>
+            
+            <div id="submenu-create" class="context-menu hidden" style="position: absolute; z-index: 151;">
+                <div class="menu-item highlight" onclick="actionCreateFolder()">📁 Папку</div>
+                <div class="menu-item disabled">🔗 Ярлык</div>
+                <div class="menu-item disabled">📄 Текстовый документ</div>
+            </div>
+
+            <div id="rename-menu" class="context-menu hidden">
+                <div class="menu-item disabled">Открыть</div>
+                <div class="menu-item disabled">Изменить</div>
+                <div class="context-separator"></div>
+                <div class="menu-item disabled">Копировать</div>
+                <div class="context-separator"></div>
+                <div class="menu-item highlight" onclick="actionRename()">Переименовать</div>
+                <div class="menu-item disabled">Удалить</div>
+                <div class="menu-item disabled">Свойства</div>
+            </div>
+
+            <div id="trash-file-menu" class="context-menu hidden">
+                <div class="menu-item disabled">Открыть</div>
+                <div class="menu-item disabled">Копировать</div>
+                <div class="menu-item disabled">Вырезать</div>
+                <div class="context-separator"></div>
+                <div class="menu-item highlight" style="color: red;" onclick="actionDeleteJunk()">Удалить</div>
+                <div class="menu-item disabled">Свойства</div>
+            </div>
+
+            <div class="win-taskbar">
+                <div class="taskbar-start">⊞</div>
+                <div class="taskbar-apps">
+                    <div class="t-app"><img src="img/chrome.png" style="height: 24px;"></div>
+                    <div class="t-app"><img src="img/windows.png" style="height: 24px;" id="win-taskbar-icon"></div>
+                </div>
+                <div class="taskbar-time">12:00</div>
+            </div>
+
+            <div class="mac-dock-sim">
+                <img src="img/mac.png" style="height: 35px;" id="mac-dock-icon">
+                <img src="img/safari.png" style="height: 35px;">
+                <img src="img/chrome.png" style="height: 35px;">
+                <div class="sys-emoji trash-zone dropzone" style="font-size: 2rem; margin-left: 20px; border-left: 1px solid #ccc; padding-left: 10px;" oncontextmenu="showTrashFileMenu(event)">🗑️</div>
+            </div>
+
+            <div id="folder-window" class="real-browser-window hidden" style="position: absolute; top: 40px; left: 15%; width: 70%; height: 380px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,0.8); display: flex; flex-direction: column;">
+                
+                <div class="browser-top-bar" style="background: #f3f4f6; padding: 5px 10px; display: flex; align-items: center; border-bottom: 1px solid #ddd;">
+                    <div class="mac-window-controls hidden" style="margin-right: 15px;"><span id="mac-close-btn" class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                    <img src="" style="height: 18px; margin-right: 8px;" id="fw-os-icon">
+                    <span style="font-size: 0.9rem; color: #333;" id="fw-os-title">Проводник</span>
+                    <div class="win-controls" style="margin-left: auto; position: relative; right: 0; top: 0; height: auto;">
+                        <span style="height: 20px;">—</span><span style="height: 20px;">◻</span><span style="height: 20px; color: #333; cursor: pointer;" onclick="document.getElementById('folder-window').classList.add('hidden')">✕</span>
+                    </div>
+                </div>
+                
+                <div style="background: #fff; padding: 5px 10px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #ddd; font-size: 0.9rem; color: #666;">
+                    <span>⬅</span> <span>➡</span> <span>↻</span>
+                    <div style="border: 1px solid #ccc; padding: 3px 10px; flex-grow: 1; display: flex; align-items: center; gap: 5px; background: white;">
+                        <span class="sys-emoji" style="font-size: 1rem;">📁</span> Этот компьютер > Фото
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-grow: 1; background: #fff; overflow: hidden;">
+                    <div style="width: 150px; background: #f9f9f9; border-right: 1px solid #ddd; padding: 10px; display: flex; flex-direction: column; font-size: 0.85rem; color: #333;">
+                        <div class="sidebar-item"><span style="font-size: 1.1rem;">🖥️</span> Рабочий стол</div>
+                        <div class="sidebar-item"><span style="font-size: 1.1rem;">⬇️</span> Загрузки</div>
+                        <div class="sidebar-item"><span style="font-size: 1.1rem;">📄</span> Документы</div>
+                        <div class="sidebar-item active"><span class="sys-emoji" style="font-size: 1rem;">📁</span> Фото</div>
+                        <div class="sidebar-item"><span class="sys-emoji" style="font-size: 1rem;">📁</span> Музыка</div>
+                    </div>
+                    
+                    <div class="real-content flex-center" style="background: #fff; align-items: flex-start; padding: 20px; flex-grow: 1;" onclick="hideContextMenus()">
+                        <div class="win-icon" id="file-to-rename" oncontextmenu="showRenameMenu(event)" style="color: #333; margin: 0;">
+                            <img src="img/planet.png" style="height: 40px; margin-bottom:5px;"><span id="rename-text" style="color: black;">12345.jpg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <button class="btn-space mt-10 hidden" id="next-btn-sim" onclick="nextSlide()">Уборка завершена!</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-12">
+        <div class="captain-lock">
+            <div style="font-size: 5rem; margin-bottom: 10px;">🔒</div>
+            <h2 class="text-white">Проверка систем</h2>
+            <p class="text-white" style="font-size: 1.3rem;">Введи код для получения результатов.</p>
+            <p class="text-gray">Секретная цифра:</p>
+            <input type="number" id="pin-3" class="pin-input" placeholder="?">
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 10px;">
+                <button class="btn-space" onclick="checkPin('pin-3', '3', 13)">Показать результат</button>
+                <button class="btn-space" style="background: #4a5568; box-shadow: none;" onclick="prevSlide()">Отмена</button>
+            </div>
+            <p id="err-3" class="error-msg hidden">Неверный код!</p>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-13">
+        <h1 class="title-space">Миссия выполнена! 🏆</h1>
+        <img src="img/raccoon.png" alt="Енот рад" class="character-img" style="height: 150px; margin-bottom: 20px;">
+        
+        <div class="info-box w-100">
+            <h3 class="text-white mt-0">Мы изучили на сегодняшнем занятии:</h3>
+            <ul class="custom-list text-left" style="font-size: 1.5rem; line-height: 1.8;">
+                <li>✅ Узнали, что такое <b>файл</b> и как создавать <b>папку</b>.</li>
+                <li>✅ Узнали кнопки <b>Backspace</b> и <b>Delete</b>, и для чего они нужны.</li>
+                <li>✅ Научились удалять лишние файлы в Корзину.</li>
+                <li>✅ Научились переименовывать файлы.</li>
+            </ul>
+        </div>
+        <button class="btn-space mt-20" onclick="nextSlide()">Перейти к опросу</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-14">
+        <div class="badge soft-pink">Опрос</div>
+        <h2 class="text-white">Оцени свою работу</h2>
+        <p class="text-white" style="font-size: 1.3rem;">Нажми на смайлик, который подходит твоему настроению!</p>
+        
+        <div class="mood-cards mt-20">
+            <div class="mood-card" onclick="finishLesson(this)">
+                <div class="mood-emoji">🤩</div>
+                <h3>Было легко!</h3>
+            </div>
+            <div class="mood-card" onclick="finishLesson(this)">
+                <div class="mood-emoji">🙂</div>
+                <h3>Нормально</h3>
+            </div>
+            <div class="mood-card" onclick="finishLesson(this)">
+                <div class="mood-emoji">🤔</div>
+                <h3>Сложновато</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <span id="slide-counter">1 / 14</span>
+    </div>
+    
+    <button class="secret-nav left" onclick="prevSlide()">◀</button>
+    <button class="secret-nav right" onclick="nextSlide()">▶</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
